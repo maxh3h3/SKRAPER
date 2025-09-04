@@ -1,0 +1,552 @@
+[
+  {
+    "name": "Одежда",
+    "code": "fashion",
+    "url": "https://kaspi.kz/shop/c/fashion/"
+  },
+  {
+    "name": "Женщинам",
+    "code": "women%20fashion",
+    "url": "https://kaspi.kz/shop/c/women%20fashion/"
+  },
+  {
+    "name": "Мужчинам",
+    "code": "men%20fashion",
+    "url": "https://kaspi.kz/shop/c/men%20fashion/"
+  },
+  {
+    "name": "Мальчикам",
+    "code": "boy%20fashion",
+    "url": "https://kaspi.kz/shop/c/boy%20fashion/"
+  },
+  {
+    "name": "Девочкам",
+    "code": "girl%20fashion",
+    "url": "https://kaspi.kz/shop/c/girl%20fashion/"
+  },
+  {
+    "name": "Одежда для малышей",
+    "code": "newborn%20clothing",
+    "url": "https://kaspi.kz/shop/c/newborn%20clothing/"
+  },
+  {
+    "name": "Красота и здоровье",
+    "code": "beauty%20care",
+    "url": "https://kaspi.kz/shop/c/beauty%20care/"
+  },
+  {
+    "name": "Уход за лицом",
+    "code": "skin%20care",
+    "url": "https://kaspi.kz/shop/c/skin%20care/"
+  },
+  {
+    "name": "Уход за волосами",
+    "code": "hair%20care",
+    "url": "https://kaspi.kz/shop/c/hair%20care/"
+  },
+  {
+    "name": "Парфюмерия",
+    "code": "perfumes",
+    "url": "https://kaspi.kz/shop/c/perfumes/"
+  },
+  {
+    "name": "Уход за телом",
+    "code": "body%20care",
+    "url": "https://kaspi.kz/shop/c/body%20care/"
+  },
+  {
+    "name": "Для маникюра и педикюра",
+    "code": "nail%20care",
+    "url": "https://kaspi.kz/shop/c/nail%20care/"
+  },
+  {
+    "name": "Декоративная косметика",
+    "code": "decorative%20cosmetics",
+    "url": "https://kaspi.kz/shop/c/decorative%20cosmetics/"
+  },
+  {
+    "name": "Техника и оборудование для красоты",
+    "code": "beauty%20care%20equipment",
+    "url": "https://kaspi.kz/shop/c/beauty%20care%20equipment/"
+  },
+  {
+    "name": "Аксессуары",
+    "code": "fashion%20accessories",
+    "url": "https://kaspi.kz/shop/c/fashion%20accessories/"
+  },
+  {
+    "name": "Сумки, чемоданы, кошельки",
+    "code": "travel%20gear",
+    "url": "https://kaspi.kz/shop/c/travel%20gear/"
+  },
+  {
+    "name": "Шапки, шарфы, перчатки",
+    "code": "hats%20and%20scarves",
+    "url": "https://kaspi.kz/shop/c/hats%20and%20scarves/"
+  },
+  {
+    "name": "Часы",
+    "code": "watches",
+    "url": "https://kaspi.kz/shop/c/watches/"
+  },
+  {
+    "name": "Очки и аксессуары",
+    "code": "fashion%20glasses%20and%20accessories",
+    "url": "https://kaspi.kz/shop/c/fashion%20glasses%20and%20accessories/"
+  },
+  {
+    "name": "Аксессуары для одежды и обуви",
+    "code": "clothing%20accessories",
+    "url": "https://kaspi.kz/shop/c/clothing%20accessories/"
+  },
+  {
+    "name": "Зонты, брелоки и портсигары",
+    "code": "accessories",
+    "url": "https://kaspi.kz/shop/c/accessories/"
+  },
+  {
+    "name": "Украшения",
+    "code": "jewelry%20and%20bijouterie",
+    "url": "https://kaspi.kz/shop/c/jewelry%20and%20bijouterie/"
+  },
+  {
+    "name": "Серьги",
+    "code": "earrings%20bijouterie%20and%20jewelry",
+    "url": "https://kaspi.kz/shop/c/earrings%20bijouterie%20and%20jewelry/"
+  },
+  {
+    "name": "Браслеты",
+    "code": "bracelets%20bijouterie%20and%20jewelry",
+    "url": "https://kaspi.kz/shop/c/bracelets%20bijouterie%20and%20jewelry/"
+  },
+  {
+    "name": "Комплекты украшений",
+    "code": "jewelry%20and%20bijouterie%20sets",
+    "url": "https://kaspi.kz/shop/c/jewelry%20and%20bijouterie%20sets/"
+  },
+  {
+    "name": "Кольца",
+    "code": "rings%20bijouterie%20and%20jewelry",
+    "url": "https://kaspi.kz/shop/c/rings%20bijouterie%20and%20jewelry/"
+  },
+  {
+    "name": "Цепи",
+    "code": "necklaces%20bijouterie%20and%20jewelry",
+    "url": "https://kaspi.kz/shop/c/necklaces%20bijouterie%20and%20jewelry/"
+  },
+  {
+    "name": "Подвески и шармы",
+    "code": "pendants%20bijouterie%20and%20jewelry",
+    "url": "https://kaspi.kz/shop/c/pendants%20bijouterie%20and%20jewelry/"
+  },
+  {
+    "name": "Колье",
+    "code": "collars%20bijouterie%20and%20jewelry",
+    "url": "https://kaspi.kz/shop/c/collars%20bijouterie%20and%20jewelry/"
+  },
+  {
+    "name": "Товары для дома и дачи",
+    "code": "home",
+    "url": "https://kaspi.kz/shop/c/home/"
+  },
+  {
+    "name": "Домашний текстиль",
+    "code": "home%20textiles",
+    "url": "https://kaspi.kz/shop/c/home%20textiles/"
+  },
+  {
+    "name": "Хозяйственные товары",
+    "code": "household%20goods",
+    "url": "https://kaspi.kz/shop/c/household%20goods/"
+  },
+  {
+    "name": "Освещение",
+    "code": "lighting",
+    "url": "https://kaspi.kz/shop/c/lighting/"
+  },
+  {
+    "name": "Посуда и принадлежности",
+    "code": "kitchenware",
+    "url": "https://kaspi.kz/shop/c/kitchenware/"
+  },
+  {
+    "name": "Интерьер",
+    "code": "home%20interior",
+    "url": "https://kaspi.kz/shop/c/home%20interior/"
+  },
+  {
+    "name": "Дача, сад и огород",
+    "code": "vegetable%20garden%20goods",
+    "url": "https://kaspi.kz/shop/c/vegetable%20garden%20goods/"
+  },
+  {
+    "name": "Хранение вещей",
+    "code": "home%20storage",
+    "url": "https://kaspi.kz/shop/c/home%20storage/"
+  },
+  {
+    "name": "Детские товары",
+    "code": "child%20goods",
+    "url": "https://kaspi.kz/shop/c/child%20goods/"
+  },
+  {
+    "name": "Игрушки",
+    "code": "toys",
+    "url": "https://kaspi.kz/shop/c/toys/"
+  },
+  {
+    "name": "Для малыша и мамы",
+    "code": "baby%20care",
+    "url": "https://kaspi.kz/shop/c/baby%20care/"
+  },
+  {
+    "name": "Телефоны и гаджеты",
+    "code": "smartphones%20and%20gadgets",
+    "url": "https://kaspi.kz/shop/c/smartphones%20and%20gadgets/"
+  },
+  {
+    "name": "Аксессуары для телефонов",
+    "code": "phone%20accessories",
+    "url": "https://kaspi.kz/shop/c/phone%20accessories/"
+  },
+  {
+    "name": "Аптека",
+    "code": "pharmacy",
+    "url": "https://kaspi.kz/shop/c/pharmacy/"
+  },
+  {
+    "name": "Витамины и БАД",
+    "code": "vitamins",
+    "url": "https://kaspi.kz/shop/c/vitamins/"
+  },
+  {
+    "name": "Оптика",
+    "code": "lenses%20glasses%20accessories",
+    "url": "https://kaspi.kz/shop/c/lenses%20glasses%20accessories/"
+  },
+  {
+    "name": "Автотовары",
+    "code": "car%20goods",
+    "url": "https://kaspi.kz/shop/c/car%20goods/"
+  },
+  {
+    "name": "Автозапчасти",
+    "code": "replacement%20parts",
+    "url": "https://kaspi.kz/shop/c/replacement%20parts/"
+  },
+  {
+    "name": "Шины",
+    "code": "tires",
+    "url": "https://kaspi.kz/shop/c/tires/"
+  },
+  {
+    "name": "Автоаксессуары",
+    "code": "car%20accessories",
+    "url": "https://kaspi.kz/shop/c/car%20accessories/"
+  },
+  {
+    "name": "Комплекты дисков",
+    "code": "rims",
+    "url": "https://kaspi.kz/shop/c/rims/"
+  },
+  {
+    "name": "Автоакустика",
+    "code": "car%20audio",
+    "url": "https://kaspi.kz/shop/c/car%20audio/"
+  },
+  {
+    "name": "Автохимия и автокосметика",
+    "code": "car%20chemistry%20and%20car%20care%20products",
+    "url": "https://kaspi.kz/shop/c/car%20chemistry%20and%20car%20care%20products/"
+  },
+  {
+    "name": "Защита и внешний тюнинг",
+    "code": "protection%20and%20exterior%20tuning",
+    "url": "https://kaspi.kz/shop/c/protection%20and%20exterior%20tuning/"
+  },
+  {
+    "name": "Обувь",
+    "code": "shoes",
+    "url": "https://kaspi.kz/shop/c/shoes/"
+  },
+  {
+    "name": "Женская обувь",
+    "code": "women%20shoes",
+    "url": "https://kaspi.kz/shop/c/women%20shoes/"
+  },
+  {
+    "name": "Мужская обувь",
+    "code": "men%20shoes",
+    "url": "https://kaspi.kz/shop/c/men%20shoes/"
+  },
+  {
+    "name": "Обувь для девочек",
+    "code": "girl%20shoes",
+    "url": "https://kaspi.kz/shop/c/girl%20shoes/"
+  },
+  {
+    "name": "Обувь для малышей",
+    "code": "shoes%20for%20babies",
+    "url": "https://kaspi.kz/shop/c/shoes%20for%20babies/"
+  },
+  {
+    "name": "Обувь для мальчиков",
+    "code": "boy%20shoes",
+    "url": "https://kaspi.kz/shop/c/boy%20shoes/"
+  },
+  {
+    "name": "Мебель",
+    "code": "furniture",
+    "url": "https://kaspi.kz/shop/c/furniture/"
+  },
+  {
+    "name": "Гостиная",
+    "code": "living%20room",
+    "url": "https://kaspi.kz/shop/c/living%20room/"
+  },
+  {
+    "name": "Спальня",
+    "code": "bedroom",
+    "url": "https://kaspi.kz/shop/c/bedroom/"
+  },
+  {
+    "name": "Детская комната",
+    "code": "children%20room",
+    "url": "https://kaspi.kz/shop/c/children%20room/"
+  },
+  {
+    "name": "Кухня",
+    "code": "kitchen",
+    "url": "https://kaspi.kz/shop/c/kitchen/"
+  },
+  {
+    "name": "Прихожая",
+    "code": "entrance%20hall",
+    "url": "https://kaspi.kz/shop/c/entrance%20hall/"
+  },
+  {
+    "name": "Досуг, книги",
+    "code": "leisure",
+    "url": "https://kaspi.kz/shop/c/leisure/"
+  },
+  {
+    "name": "Книги",
+    "code": "books",
+    "url": "https://kaspi.kz/shop/c/books/"
+  },
+  {
+    "name": "Игры для компаний",
+    "code": "party%20games",
+    "url": "https://kaspi.kz/shop/c/party%20games/"
+  },
+  {
+    "name": "Хобби и творчество",
+    "code": "hobbies%20and%20crafts",
+    "url": "https://kaspi.kz/shop/c/hobbies%20and%20crafts/"
+  },
+  {
+    "name": "Канцелярские товары",
+    "code": "office%20and%20school%20supplies",
+    "url": "https://kaspi.kz/shop/c/office%20and%20school%20supplies/"
+  },
+  {
+    "name": "Школьные принадлежности",
+    "code": "school%20supplies",
+    "url": "https://kaspi.kz/shop/c/school%20supplies/"
+  },
+  {
+    "name": "Письменные принадлежности",
+    "code": "writing%20supplies",
+    "url": "https://kaspi.kz/shop/c/writing%20supplies/"
+  },
+  {
+    "name": "Бумага и бумажная продукция",
+    "code": "paper%20products",
+    "url": "https://kaspi.kz/shop/c/paper%20products/"
+  },
+  {
+    "name": "Офисные принадлежности",
+    "code": "office%20supplies",
+    "url": "https://kaspi.kz/shop/c/office%20supplies/"
+  },
+  {
+    "name": "Строительство, ремонт",
+    "code": "construction%20and%20repair",
+    "url": "https://kaspi.kz/shop/c/construction%20and%20repair/"
+  },
+  {
+    "name": "Сантехника",
+    "code": "plumbing",
+    "url": "https://kaspi.kz/shop/c/plumbing/"
+  },
+  {
+    "name": "Отделочные материалы",
+    "code": "decoration%20materials",
+    "url": "https://kaspi.kz/shop/c/decoration%20materials/"
+  },
+  {
+    "name": "Водоснабжение",
+    "code": "water%20supply",
+    "url": "https://kaspi.kz/shop/c/water%20supply/"
+  },
+  {
+    "name": "Двери, окна, лестницы",
+    "code": "doors",
+    "url": "https://kaspi.kz/shop/c/doors/"
+  },
+  {
+    "name": "Инструменты",
+    "code": "power%20tools",
+    "url": "https://kaspi.kz/shop/c/power%20tools/"
+  },
+  {
+    "name": "Ручные инструменты",
+    "code": "hand%20tools",
+    "url": "https://kaspi.kz/shop/c/hand%20tools/"
+  },
+  {
+    "name": "Системы отопления",
+    "code": "heating%20equipment",
+    "url": "https://kaspi.kz/shop/c/heating%20equipment/"
+  },
+  {
+    "name": "Строительный крепеж",
+    "code": "construction%20fasteners",
+    "url": "https://kaspi.kz/shop/c/construction%20fasteners/"
+  },
+  {
+    "name": "Электрика",
+    "code": "electrical%20equipment",
+    "url": "https://kaspi.kz/shop/c/electrical%20equipment/"
+  },
+  {
+    "name": "Подарки, товары для праздников",
+    "code": "gifts%20and%20party%20supplies",
+    "url": "https://kaspi.kz/shop/c/gifts%20and%20party%20supplies/"
+  },
+  {
+    "name": "Подарки",
+    "code": "gifts",
+    "url": "https://kaspi.kz/shop/c/gifts/"
+  },
+  {
+    "name": "Карнавальные костюмы, аксессуары для вечеринок",
+    "code": "carnival%20accessories",
+    "url": "https://kaspi.kz/shop/c/carnival%20accessories/"
+  },
+  {
+    "name": "Новогодние товары",
+    "code": "new%20year%20decor",
+    "url": "https://kaspi.kz/shop/c/new%20year%20decor/"
+  },
+  {
+    "name": "Подарочная упаковка",
+    "code": "gift%20wrapping%20supplies",
+    "url": "https://kaspi.kz/shop/c/gift%20wrapping%20supplies/"
+  },
+  {
+    "name": "Украшения для праздников",
+    "code": "holiday%20decorations",
+    "url": "https://kaspi.kz/shop/c/holiday%20decorations/"
+  },
+  {
+    "name": "Спорт, туризм",
+    "code": "sports%20and%20outdoors",
+    "url": "https://kaspi.kz/shop/c/sports%20and%20outdoors/"
+  },
+  {
+    "name": "Товары для рыбалки",
+    "code": "fishing%20equipment",
+    "url": "https://kaspi.kz/shop/c/fishing%20equipment/"
+  },
+  {
+    "name": "Спортивное питание",
+    "code": "sports%20nutrition",
+    "url": "https://kaspi.kz/shop/c/sports%20nutrition/"
+  },
+  {
+    "name": "Велоспорт",
+    "code": "cycling",
+    "url": "https://kaspi.kz/shop/c/cycling/"
+  },
+  {
+    "name": "Зимний спорт",
+    "code": "winter%20sports",
+    "url": "https://kaspi.kz/shop/c/winter%20sports/"
+  },
+  {
+    "name": "Спортивная защита и экипировка",
+    "code": "sports%20protection",
+    "url": "https://kaspi.kz/shop/c/sports%20protection/"
+  },
+  {
+    "name": "Товары для охоты и стрельбы",
+    "code": "hunting%20equipment",
+    "url": "https://kaspi.kz/shop/c/hunting%20equipment/"
+  },
+  {
+    "name": "Товары для фитнеса",
+    "code": "fitness",
+    "url": "https://kaspi.kz/shop/c/fitness/"
+  },
+  {
+    "name": "Туризм и отдых на природе",
+    "code": "camping%20and%20hiking",
+    "url": "https://kaspi.kz/shop/c/camping%20and%20hiking/"
+  },
+  {
+    "name": "Компьютеры",
+    "code": "computers",
+    "url": "https://kaspi.kz/shop/c/computers/"
+  },
+  {
+    "name": "Настольные компьютеры",
+    "code": "desktop%20computers",
+    "url": "https://kaspi.kz/shop/c/desktop%20computers/"
+  },
+  {
+    "name": "Периферия",
+    "code": "peripherals",
+    "url": "https://kaspi.kz/shop/c/peripherals/"
+  },
+  {
+    "name": "Бытовая техника",
+    "code": "home%20equipment",
+    "url": "https://kaspi.kz/shop/c/home%20equipment/"
+  },
+  {
+    "name": "Крупная техника для дома",
+    "code": "big%20home%20appliances",
+    "url": "https://kaspi.kz/shop/c/big%20home%20appliances/"
+  },
+  {
+    "name": "Мелкая техника для кухни",
+    "code": "kitchen%20appliances",
+    "url": "https://kaspi.kz/shop/c/kitchen%20appliances/"
+  },
+  {
+    "name": "Продукты питания",
+    "code": "food",
+    "url": "https://kaspi.kz/shop/c/food/"
+  },
+  {
+    "name": "ТВ, Аудио, Видео",
+    "code": "tv_audio",
+    "url": "https://kaspi.kz/shop/c/tv_audio/"
+  },
+  {
+    "name": "Аудиотехника",
+    "code": "audio",
+    "url": "https://kaspi.kz/shop/c/audio/"
+  },
+  {
+    "name": "Товары для животных",
+    "code": "pet%20goods",
+    "url": "https://kaspi.kz/shop/c/pet%20goods/"
+  },
+  {
+    "name": "Аксессуары для животных",
+    "code": "pet%20accessories",
+    "url": "https://kaspi.kz/shop/c/pet%20accessories/"
+  }
+]

@@ -1,0 +1,677 @@
+{% extends "base.html" %}
+
+{% block title %}Analysis Dashboard - {{ filename }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2>
+                    <i class="fas fa-chart-line me-2"></i>
+                    Analysis Dashboard
+                </h2>
+                <p class="text-muted mb-0">{{ filename.replace('.json', '').replace('_', ' ').title() }}</p>
+            </div>
+            <div>
+                <button class="btn btn-outline-primary" onclick="refreshAnalysis()" id="refreshBtn">
+                    <i class="fas fa-sync-alt me-1"></i>
+                    Refresh
+                </button>
+                <button class="btn btn-primary" onclick="generateVisualizations()">
+                    <i class="fas fa-chart-bar me-1"></i>
+                    Generate Charts
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Loading Indicator -->
+<div id="loadingIndicator" class="loading text-center py-5">
+    <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+    </div>
+    <p class="mt-2">Loading analysis...</p>
+</div>
+
+<!-- Statistics Cards -->
+<div id="statisticsCards" class="row mb-4" style="display: none;">
+    <div class="col-sm-6 col-md-3 mb-3">
+        <div class="card stat-card">
+            <div class="card-body text-center">
+                <i class="fas fa-boxes fa-2x mb-2"></i>
+                <div class="stat-number" id="totalProducts">-</div>
+                <div>Total Products</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-md-3 mb-3">
+        <div class="card stat-card">
+            <div class="card-body text-center">
+                <i class="fas fa-dollar-sign fa-2x mb-2"></i>
+                <div class="stat-number" id="meanPrice">-</div>
+                <div>Mean Price</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-md-3 mb-3">
+        <div class="card stat-card">
+            <div class="card-body text-center">
+                <i class="fas fa-chart-bar fa-2x mb-2"></i>
+                <div class="stat-number" id="medianPrice">-</div>
+                <div>Median Price</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-md-3 mb-3">
+        <div class="card stat-card">
+            <div class="card-body text-center">
+                <i class="fas fa-exclamation-triangle fa-2x mb-2"></i>
+                <div class="stat-number" id="outliersCount">-</div>
+                <div>Outliers</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Analysis Content -->
+<div id="analysisContent" style="display: none;">
+    <!-- Basic Statistics -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-calculator me-2"></i>
+                        Basic Statistics
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row" id="basicStats">
+                        <!-- Basic statistics will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product List -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-list me-2"></i>
+                        Product List
+                        <button class="btn btn-sm btn-outline-primary ms-2" type="button" data-bs-toggle="collapse" data-bs-target="#productListCollapse" aria-expanded="false" aria-controls="productListCollapse">
+                            <i class="fas fa-chevron-down me-1"></i>
+                            Toggle List
+                        </button>
+                    </h5>
+                </div>
+                <div class="collapse" id="productListCollapse">
+                    <div class="card-body">
+                        <!-- Sorting Controls -->
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="sortBy" class="form-label">Sort by:</label>
+                                <select class="form-select" id="sortBy" onchange="sortProductList()">
+                                    <option value="price-asc">Price (Low to High)</option>
+                                    <option value="price-desc">Price (High to Low)</option>
+                                    <option value="range-asc">Range (Low to High)</option>
+                                    <option value="range-desc">Range (High to Low)</option>
+                                    <option value="name-asc">Name (A to Z)</option>
+                                    <option value="name-desc">Name (Z to A)</option>
+                                    <option value="rating-desc">Rating (High to Low)</option>
+                                    <option value="rating-asc">Rating (Low to High)</option>
+                                    <option value="reviews-desc">Reviews (Most to Least)</option>
+                                    <option value="reviews-asc">Reviews (Least to Most)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Total Products:</label>
+                                <div class="form-control-plaintext"><span id="productListCount">0</span> products</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Product List Container -->
+                        <div id="productList">
+                            <!-- Products will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Visualizations -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-chart-bar me-2"></i>
+                        Visualizations
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div id="visualizations">
+                        <div class="text-center py-3">
+                            <p class="text-muted">Click "Generate Charts" to create visualizations</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const filename = '{{ filename }}';
+    
+    // Load analysis data when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+        loadAnalysis();
+    });
+    
+    function loadAnalysis() {
+        showLoading('loadingIndicator');
+        
+        fetch(`/api/analysis/${filename}`)
+            .then(response => response.json())
+            .then(data => {
+                hideLoading('loadingIndicator');
+                
+                if (data.error) {
+                    showError('Error loading analysis: ' + data.error);
+                    return;
+                }
+                
+                displayAnalysis(data);
+            })
+            .catch(error => {
+                hideLoading('loadingIndicator');
+                showError('Error loading analysis: ' + error.message);
+            });
+    }
+    
+    function displayAnalysis(data) {
+        // Check if this is manual categorization or legacy analysis
+        if (data.analysis_type === 'manual_categorization') {
+            displayManualCategorizationData(data);
+        } else {
+            displayLegacyAnalysisData(data);
+        }
+        
+        // Show content
+        document.getElementById('statisticsCards').style.display = 'block';
+        document.getElementById('analysisContent').style.display = 'block';
+    }
+    
+    function displayManualCategorizationData(data) {
+        // Add indicator that this is manual categorization
+        const refreshBtn = document.getElementById('refreshBtn');
+        if (refreshBtn) {
+            refreshBtn.innerHTML = '<i class="fas fa-sync-alt me-1"></i>Refresh <span class="badge bg-success ms-1">Manual</span>';
+            refreshBtn.title = 'This analysis uses manual categorization. Refresh preserves your ranges.';
+        }
+        
+        // Update statistics cards with overall data
+        const overall = data.overall_statistics;
+        document.getElementById('totalProducts').textContent = overall.total_products;
+        document.getElementById('meanPrice').textContent = formatCurrency(overall.mean_price);
+        document.getElementById('medianPrice').textContent = formatCurrency(overall.median_price);
+        document.getElementById('outliersCount').textContent = overall.outliers;
+        
+        // Display manual categorization summary
+        displayManualCategorySummary(data.categories);
+        
+        // Display category comparison if available
+        if (data.category_comparison) {
+            displayCategoryComparison(data.category_comparison);
+        }
+        
+        // Load and display product list
+        loadProductList();
+        
+        // Display basic statistics if available
+        displayBasicStatistics({
+            count: overall.total_products,
+            mean: overall.mean_price,
+            median: overall.median_price,
+            std_dev: overall.std_dev,
+            range: overall.price_range
+        });
+    }
+    
+    function displayLegacyAnalysisData(data) {
+        // Add indicator that this is automatic analysis
+        const refreshBtn = document.getElementById('refreshBtn');
+        if (refreshBtn) {
+            refreshBtn.innerHTML = '<i class="fas fa-sync-alt me-1"></i>Refresh <span class="badge bg-info ms-1">Auto</span>';
+            refreshBtn.title = 'This analysis uses automatic outlier detection. Refresh reloads the same analysis.';
+        }
+        
+        // Update statistics cards
+        const stats = data.basic_statistics;
+        document.getElementById('totalProducts').textContent = stats.count;
+        document.getElementById('meanPrice').textContent = formatCurrency(stats.mean);
+        document.getElementById('medianPrice').textContent = formatCurrency(stats.median);
+        document.getElementById('outliersCount').textContent = data.outliers_iqr ? data.outliers_iqr.count : 0;
+        
+        // Display basic statistics
+        displayBasicStatistics(stats);
+        
+        // Load and display product list
+        loadProductList();
+    }
+    
+    function displayBasicStatistics(stats) {
+        const container = document.getElementById('basicStats');
+        container.innerHTML = `
+            <div class="col-md-6">
+                <table class="table table-sm">
+                    <tr><td><strong>Count:</strong></td><td>${stats.count}</td></tr>
+                    <tr><td><strong>Mean:</strong></td><td>${formatCurrency(stats.mean)}</td></tr>
+                    <tr><td><strong>Median:</strong></td><td>${formatCurrency(stats.median)}</td></tr>
+                    <tr><td><strong>Mode:</strong></td><td>${stats.mode ? formatCurrency(stats.mode) : 'N/A'}</td></tr>
+                </table>
+            </div>
+            <div class="col-md-6">
+                <table class="table table-sm">
+                    <tr><td><strong>Min:</strong></td><td>${formatCurrency(stats.min)}</td></tr>
+                    <tr><td><strong>Max:</strong></td><td>${formatCurrency(stats.max)}</td></tr>
+                    <tr><td><strong>Range:</strong></td><td>${formatCurrency(stats.range)}</td></tr>
+                    <tr><td><strong>Std Dev:</strong></td><td>${formatCurrency(stats.std_dev)}</td></tr>
+                </table>
+            </div>
+        `;
+    }
+    
+
+    
+
+    
+    function generateVisualizations() {
+        const container = document.getElementById('visualizations');
+        container.innerHTML = '<div class="text-center py-3"><div class="spinner-border text-primary" role="status"></div><p class="mt-2">Generating visualizations...</p></div>';
+        
+        fetch(`/api/generate_visualizations/${filename}`)
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    container.innerHTML = `<div class="alert alert-danger">Error: ${data.error}</div>`;
+                    return;
+                }
+                
+                displayVisualizations(data.visualizations);
+            })
+            .catch(error => {
+                container.innerHTML = `<div class="alert alert-danger">Error: ${error.message}</div>`;
+            });
+    }
+    
+    function displayVisualizations(visualizations) {
+        const container = document.getElementById('visualizations');
+        
+        if (!visualizations || Object.keys(visualizations).length === 0) {
+            container.innerHTML = '<p class="text-muted">No visualizations available</p>';
+            return;
+        }
+        
+        let html = '<div class="visualization-grid">';
+        
+        for (const [name, path] of Object.entries(visualizations)) {
+            if (path) {
+                const title = name.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+                html += `
+                    <div class="visualization-item">
+                        <h6>${title}</h6>
+                        <img src="/visualizations/${path.split('/').pop()}" alt="${title}" class="img-fluid">
+                    </div>
+                `;
+            }
+        }
+        
+        html += '</div>';
+        container.innerHTML = html;
+    }
+    
+    function displayManualCategorySummary(categories) {
+        // Move ranges to the top - insert after statistics cards
+        const statsCards = document.getElementById('statisticsCards');
+        
+        // Remove existing ranges if they exist
+        const existingRanges = document.getElementById('priceRanges');
+        if (existingRanges) {
+            existingRanges.remove();
+        }
+        
+        // Create ranges section
+        const rangesSection = document.createElement('div');
+        rangesSection.id = 'priceRanges';
+        rangesSection.className = 'row mb-4';
+        
+        let html = '<div class="col-12"><h4><i class="fas fa-layer-group me-2"></i>Price Ranges</h4></div>';
+        
+        const categoryOrder = ['low', 'mid', 'high', 'outliers'];
+        const categoryNames = {
+            'low': 'Low Range',
+            'mid': 'Mid Range', 
+            'high': 'High Range',
+            'outliers': 'Outliers'
+        };
+        const categoryColors = {
+            'low': 'success',
+            'mid': 'warning',
+            'high': 'danger',
+            'outliers': 'secondary'
+        };
+        
+        categoryOrder.forEach(categoryKey => {
+            const category = categories[categoryKey];
+            if (category && category.count > 0) {
+                html += `<div class="col-md-6 col-lg-3 mb-3">`;
+                html += `<div class="card border-${categoryColors[categoryKey]} h-100">`;
+                html += `<div class="card-header bg-${categoryColors[categoryKey]} text-white text-center">`;
+                html += `<h6 class="mb-0">${categoryNames[categoryKey]}</h6>`;
+                html += `<small>${category.count} products</small>`;
+                html += `</div>`;
+                html += `<div class="card-body text-center">`;
+                
+                if (category.statistics) {
+                    const stats = category.statistics;
+                    html += `<div class="mb-2">
+                        <strong class="d-block">${formatCurrency(stats.min)}</strong>
+                        <small class="text-muted">to</small>
+                        <strong class="d-block">${formatCurrency(stats.max)}</strong>
+                    </div>
+                    <hr class="my-2">
+                    <small class="text-muted">
+                        Avg: ${formatCurrency(stats.mean)}<br>
+                        Median: ${formatCurrency(stats.median)}
+                    </small>`;
+                } else {
+                    html += '<small class="text-muted">No statistics available</small>';
+                }
+                
+                html += `</div></div></div>`;
+            }
+        });
+        
+        rangesSection.innerHTML = html;
+        
+        // Insert after statistics cards
+        statsCards.parentNode.insertBefore(rangesSection, statsCards.nextSibling);
+    }
+    
+    function displayCategoryComparison(comparison) {
+        if (!comparison || Object.keys(comparison).length === 0) return;
+        
+        // Add comparison info to the basic stats section
+        const container = document.getElementById('basicStats');
+        let html = container.innerHTML;
+        
+        html += '<div class="col-12 mt-3">';
+        html += '<h6><i class="fas fa-balance-scale me-2"></i>Category Comparison</h6>';
+        
+        Object.entries(comparison).forEach(([key, data]) => {
+            const [cat1, cat2] = key.split('_vs_');
+            html += `<div class="alert alert-info mb-2">
+                <small><strong>${cat1.toUpperCase()} vs ${cat2.toUpperCase()}:</strong> 
+                ${formatCurrency(Math.abs(data.mean_difference))} difference 
+                (${data.price_ratio.toFixed(2)}x ratio)</small>
+            </div>`;
+        });
+        
+        html += '</div>';
+        container.innerHTML = html;
+    }
+    
+    function sortProductList() {
+        const sortBy = document.getElementById('sortBy').value;
+        if (!currentProducts || currentProducts.length === 0) return;
+        
+        let sortedProducts = [...currentProducts];
+        
+        switch(sortBy) {
+            case 'price-asc':
+                sortedProducts.sort((a, b) => (a.price || 0) - (b.price || 0));
+                break;
+            case 'price-desc':
+                sortedProducts.sort((a, b) => (b.price || 0) - (a.price || 0));
+                break;
+            case 'range-asc':
+                sortedProducts.sort((a, b) => {
+                    const rangeOrder = { 'low': 1, 'mid': 2, 'high': 3, 'outliers': 4 };
+                    return (rangeOrder[a.range] || 5) - (rangeOrder[b.range] || 5);
+                });
+                break;
+            case 'range-desc':
+                sortedProducts.sort((a, b) => {
+                    const rangeOrder = { 'low': 1, 'mid': 2, 'high': 3, 'outliers': 4 };
+                    return (rangeOrder[b.range] || 0) - (rangeOrder[a.range] || 0);
+                });
+                break;
+            case 'name-asc':
+                sortedProducts.sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+                break;
+            case 'name-desc':
+                sortedProducts.sort((a, b) => (b.name || '').localeCompare(a.name || ''));
+                break;
+            case 'rating-desc':
+                sortedProducts.sort((a, b) => (b.rating || 0) - (a.rating || 0));
+                break;
+            case 'rating-asc':
+                sortedProducts.sort((a, b) => (a.rating || 0) - (b.rating || 0));
+                break;
+            case 'reviews-desc':
+                sortedProducts.sort((a, b) => (b.reviews_count || 0) - (a.reviews_count || 0));
+                break;
+            case 'reviews-asc':
+                sortedProducts.sort((a, b) => (a.reviews_count || 0) - (b.reviews_count || 0));
+                break;
+            default:
+                // Default to price ascending
+                sortedProducts.sort((a, b) => (a.price || 0) - (b.price || 0));
+        }
+        
+        displayProductList(sortedProducts);
+    }
+    
+    function refreshAnalysis() {
+        // Just reload the existing analysis - don't regenerate manual categorizations
+        loadAnalysis();
+        
+        // Show a message to clarify what refresh does
+        const alertDiv = document.createElement('div');
+        alertDiv.className = 'alert alert-info alert-dismissible fade show';
+        alertDiv.innerHTML = `
+            <i class="fas fa-info-circle me-2"></i>
+            Analysis refreshed from saved data. Manual categorizations are preserved.
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        `;
+        document.querySelector('.container').insertBefore(alertDiv, document.querySelector('.container').firstChild);
+        
+        // Auto-dismiss after 3 seconds
+        setTimeout(() => {
+            if (alertDiv.parentNode) {
+                alertDiv.remove();
+            }
+        }, 3000);
+    }
+    
+    let currentProducts = [];
+    
+    function loadProductList() {
+        const container = document.getElementById('productList');
+        container.innerHTML = '<div class="text-center py-3"><div class="spinner-border text-primary" role="status"></div><p class="mt-2">Loading products...</p></div>';
+        
+        fetch(`/api/products/${filename}`)
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    container.innerHTML = `<div class="alert alert-danger">Error: ${data.error}</div>`;
+                    return;
+                }
+                
+                currentProducts = data;
+                displayProductList(currentProducts);
+            })
+            .catch(error => {
+                container.innerHTML = `<div class="alert alert-danger">Error: ${error.message}</div>`;
+            });
+    }
+    
+    function displayProductList(products) {
+        const container = document.getElementById('productList');
+        
+        if (!products || products.length === 0) {
+            container.innerHTML = '<p class="text-muted">No products found</p>';
+            document.getElementById('productListCount').textContent = '0';
+            return;
+        }
+        
+        // Update product count
+        document.getElementById('productListCount').textContent = products.length;
+        
+        // Create table view only
+        let html = '<div class="table-responsive">';
+        html += '<table class="table table-striped table-hover">';
+        html += '<thead class="table-dark">';
+        html += '<tr>';
+        html += '<th>Product</th>';
+        html += '<th>Price</th>';
+        html += '<th>Range</th>';
+        html += '<th>Rating</th>';
+        html += '<th>Reviews</th>';
+        html += '<th>Action</th>';
+        html += '</tr>';
+        html += '</thead>';
+        html += '<tbody>';
+        
+        products.forEach((product, index) => {
+            const price = product.price ? formatCurrency(product.price) : 'N/A';
+            const rating = product.rating || 'N/A';
+            const reviews = product.reviews_count || 0;
+            
+            // Format range display
+            let rangeDisplay = '<span class="text-muted">No range</span>';
+            if (product.range) {
+                const rangeColors = {
+                    'low': 'success',
+                    'mid': 'warning', 
+                    'high': 'danger',
+                    'outliers': 'secondary'
+                };
+                const rangeNames = {
+                    'low': 'Low',
+                    'mid': 'Mid',
+                    'high': 'High',
+                    'outliers': 'Outlier'
+                };
+                const color = rangeColors[product.range] || 'secondary';
+                const name = rangeNames[product.range] || product.range;
+                rangeDisplay = `<span class="badge bg-${color}">${name}</span>`;
+            }
+            
+            html += `
+                <tr>
+                    <td>
+                        <div class="fw-bold" title="${product.name || 'Unknown product'}">
+                            ${product.name ? (product.name.length > 60 ? product.name.substring(0, 60) + '...' : product.name) : 'Unknown product'}
+                        </div>
+                        <small class="text-muted">#${index + 1}</small>
+                    </td>
+                    <td><strong class="text-primary">${price}</strong></td>
+                    <td>${rangeDisplay}</td>
+                    <td>${rating !== 'N/A' ? `⭐ ${rating}` : '<span class="text-muted">No rating</span>'}</td>
+                    <td><span class="badge bg-info">${reviews}</span></td>
+                    <td>
+                        ${product.url ? `<a href="${product.url}" target="_blank" class="btn btn-sm btn-outline-primary" title="View on Kaspi.kz">
+                            <i class="fas fa-external-link-alt"></i>
+                        </a>` : '<span class="text-muted">No link</span>'}
+                    </td>
+                </tr>
+            `;
+        });
+        
+        html += '</tbody></table>';
+        html += '</div>';
+        
+        container.innerHTML = html;
+    }
+    
+    function toggleView(viewType) {
+        const cardsView = document.getElementById('cardsView');
+        const tableView = document.getElementById('tableView');
+        const buttons = document.querySelectorAll('.btn-group button');
+        
+        // Remove active class from all buttons
+        buttons.forEach(btn => btn.classList.remove('active'));
+        
+        if (viewType === 'table') {
+            cardsView.style.display = 'none';
+            tableView.style.display = 'block';
+            buttons[0].classList.add('active');
+        } else {
+            cardsView.style.display = 'block';
+            tableView.style.display = 'none';
+            buttons[1].classList.add('active');
+        }
+    }
+    
+    function exportProducts() {
+        fetch(`/api/products/${filename}`)
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    showError('Error exporting products: ' + data.error);
+                    return;
+                }
+                
+                // Create CSV content
+                const csvContent = createCSV(data);
+                
+                // Download CSV
+                const blob = new Blob([csvContent], { type: 'text/csv' });
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${filename.replace('.json', '')}_products.csv`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                window.URL.revokeObjectURL(url);
+            })
+            .catch(error => {
+                showError('Error exporting products: ' + error.message);
+            });
+    }
+    
+    function createCSV(data) {
+        const headers = ['Index', 'Name', 'Brand', 'Price', 'Rating', 'Reviews', 'URL'];
+        let csv = headers.join(',') + '\\n';
+        
+        data.forEach(product => {
+            const row = [
+                product.index || '',
+                `"${(product.name || '').replace(/"/g, '""')}"`,
+                `"${(product.brand || '').replace(/"/g, '""')}"`,
+                product.price || '',
+                product.rating || '',
+                product.reviews_count || '',
+                `"${(product.url || '').replace(/"/g, '""')}"`
+            ];
+            csv += row.join(',') + '\\n';
+        });
+        
+        return csv;
+    }
+</script>
+{% endblock %}
